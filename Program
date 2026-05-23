@@ -1,0 +1,46 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+class Product {
+    String name;
+    double price;
+    int quantity;
+    Product(String name, double price, int quantity) {
+        this.name = name;
+        this.price = price;
+        this.quantity = quantity;
+    }
+    double getTotal() {
+        return price * quantity;
+    }
+}
+public class ShoppingCartSystem {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Product> cart = new ArrayList<>();
+        System.out.print("Enter number of products: ");
+        int n = sc.nextInt();
+        sc.nextLine();
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter Product Name: ");
+            String name = sc.nextLine();
+            System.out.print("Enter Price: ");
+            double price = sc.nextDouble();
+            System.out.print("Enter Quantity: ");
+            int quantity = sc.nextInt();
+            sc.nextLine();
+            cart.add(new Product(name, price, quantity));
+        }
+        double totalCost = 0;
+        System.out.println("\nShopping Cart:");
+        for (Product p : cart) {
+            System.out.println("Product: " + p.name);
+            System.out.println("Price: " + p.price);
+            System.out.println("Quantity: " + p.quantity);
+            System.out.println("Total: " + p.getTotal());
+            System.out.println("-------------------");
+            totalCost += p.getTotal();
+        }
+        System.out.println("Total Cost = " + totalCost);
+        sc.close();
+    }
+}
